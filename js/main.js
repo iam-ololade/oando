@@ -87,7 +87,20 @@
   const SLIDE_MS = 6000;
   hero.style.setProperty('--slide-ms', SLIDE_MS + 'ms');
   const ring = $('.ring__progress', hero);
-  const video = $('.hero__video', hero);
+  // One <video> per clip: each clip downloads once and stays buffered, instead of
+  // re-downloading every time the slideshow swaps the source of a single element
+  const videoTpl = $('.hero__video', hero);
+  const videos = new Map();
+  const videoFor = (src) => {
+    if (!videos.has(src)) {
+      const v = videos.size ? videoTpl.cloneNode(false) : videoTpl;
+      if (v !== videoTpl) videoTpl.after(v);
+      v.src = src;
+      videos.set(src, v);
+    }
+    return videos.get(src);
+  };
+  const pauseVideos = () => videos.forEach((v) => v.pause());
   // Play the active slide's background video (if it has one); otherwise fade back to the photo.
   // Videos wait for the page (photo, fonts, scripts) to finish loading so they don't compete with it
   let pageLoaded = document.readyState === 'complete';
@@ -95,9 +108,9 @@
   const syncVideo = () => {
     const src = slides[current].dataset.video;
     if (!pageLoaded) return;
-    if (!src || reduceMotion) { video.classList.remove('is-on'); video.pause(); return; }
-    if (video.getAttribute('src') !== src) { video.src = src; video.classList.remove('is-on'); }
-    if (!playing) return;
+    const video = src && !reduceMotion ? videoFor(src) : null;
+    videos.forEach((v) => { if (v !== video) { v.classList.remove('is-on'); v.pause(); } });
+    if (!video || !playing) return;
     video.play().then(() => video.classList.add('is-on')).catch(() => video.classList.remove('is-on'));
   };
   let current = 0, timer = null, playing = !reduceMotion;
@@ -134,7 +147,7 @@
     playing = p;
     hero.classList.toggle('is-playing', p);
     $('#heroPause').setAttribute('aria-label', p ? 'Pause slideshow' : 'Play slideshow');
-    if (p) syncVideo(); else video.pause(); // pause freezes the video frame too
+    if (p) syncVideo(); else pauseVideos(); // pause freezes the video frame too
     schedule();
   };
   dots.forEach((d, k) => d.addEventListener('click', () => show(k)));
