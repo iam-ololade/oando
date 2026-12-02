@@ -60,7 +60,7 @@
   document.querySelectorAll('[data-parallax]').forEach((img) => {
     gsap.fromTo(img, { yPercent: -8 }, {
       yPercent: 8, ease: 'none',
-      scrollTrigger: scrub(img.parentElement, 'top bottom', 'bottom top'),
+      scrollTrigger: scrub(img.closest(':not(picture, img)'), 'top bottom', 'bottom top'),
     });
   });
 

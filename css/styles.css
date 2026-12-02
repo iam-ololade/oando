@@ -38,6 +38,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; }
+picture { display: contents; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 p, h1, h2, h3, h4 { margin: 0; }
@@ -386,7 +387,7 @@ body.menu-open .menu__label {
 .map__pin:is(:hover, :focus) .map__card > span { opacity: 1; transform: none; transition-delay: .12s; }
 .map__pin:is(:hover, :focus)::after { animation: none; }
 .regions__photo { position: relative; overflow: hidden; background: #6b6155; }
-.regions__photo > img { position: absolute; left: 0; top: 0; width: 200%; height: 135%; max-width: none; object-fit: cover; object-position: left top; }
+.regions__photo > picture > img { position: absolute; left: 0; top: 0; width: 200%; height: 135%; max-width: none; object-fit: cover; object-position: left top; }
 .regions__overlay {
   position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 2.5rem;
   background: linear-gradient(0deg, rgba(0,0,0,.5) 31.731%, rgba(0,0,0,0) 100%);
@@ -426,7 +427,7 @@ body.menu-open .menu__label {
 
 /* ---------- CTA ---------- */
 .cta { position: relative; height: 25rem; overflow: hidden; background: #4b4438; color: var(--white); }
-.cta > img { position: absolute; left: 0; top: 50%; transform: translateY(calc(-50% + 2.0312rem)); width: 100%; height: 38.5625rem; object-fit: cover; object-position: bottom; }
+.cta > picture > img { position: absolute; left: 0; top: 50%; transform: translateY(calc(-50% + 2.0312rem)); width: 100%; height: 38.5625rem; object-fit: cover; object-position: bottom; }
 .cta__inner {
   position: relative; height: 100%; display: flex; align-items: center; justify-content: center; padding: 5.0625rem 1.5rem;
   background: rgba(0,0,0,.5); backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px);

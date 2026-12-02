@@ -89,8 +89,12 @@
   const ring = $('.ring__progress', hero);
   const video = $('.hero__video', hero);
   // Play the active slide's background video (if it has one); otherwise fade back to the photo.
+  // Videos wait for the page (photo, fonts, scripts) to finish loading so they don't compete with it
+  let pageLoaded = document.readyState === 'complete';
+  if (!pageLoaded) window.addEventListener('load', () => { pageLoaded = true; syncVideo(); }, { once: true });
   const syncVideo = () => {
     const src = slides[current].dataset.video;
+    if (!pageLoaded) return;
     if (!src || reduceMotion) { video.classList.remove('is-on'); video.pause(); return; }
     if (video.getAttribute('src') !== src) { video.src = src; video.classList.remove('is-on'); }
     if (!playing) return;
