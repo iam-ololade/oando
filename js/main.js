@@ -185,6 +185,68 @@
     update();
   });
 
+  /* ---------- Featured programmes carousel (Legora-style) ---------- */
+  // The active card grows and the row slides to centre it (CSS, driven by --i).
+  // Autoplay: the active pager pill fills over 5s; when that animation ends we advance,
+  // rewinding to the first card after the last. Paused off screen, in a hidden tab,
+  // or while keyboard focus is inside. Arrows grey out at either end.
+  const pcar = $('#programCarousel');
+  if (pcar) {
+    const section = pcar.closest('.programs');
+    const items = $$('.pcar__item', pcar);
+    const dotsP = $$('.pcar__dot', section);
+    const prevP = $('[data-pcar="prev"]', section), nextP = $('[data-pcar="next"]', section);
+    let idx = items.findIndex((it) => it.classList.contains('is-active'));
+    if (idx < 0) idx = 0;
+    const go = (n) => {
+      idx = Math.max(0, Math.min(items.length - 1, n));
+      pcar.style.setProperty('--i', idx);
+      items.forEach((it, k) => {
+        const on = k === idx;
+        it.classList.toggle('is-active', on);
+        $('.pcar__card', it).tabIndex = on ? 0 : -1; // Tab reaches the active card; arrows/dots move between them
+      });
+      dotsP.forEach((d, k) => {
+        d.classList.toggle('is-active', k === idx);
+        if (k === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      prevP.disabled = idx === 0;
+      nextP.disabled = idx === items.length - 1;
+    };
+    prevP.addEventListener('click', () => go(idx - 1));
+    nextP.addEventListener('click', () => go(idx + 1));
+    dotsP.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    // Clicking a side card brings it to the centre instead of following its link
+    items.forEach((it, k) => $('.pcar__card', it).addEventListener('click', (e) => {
+      if (k !== idx || dragged) { e.preventDefault(); if (!dragged) go(k); }
+    }));
+    // Autoplay, timed by the CSS fill animation
+    dotsP.forEach((d) => d.addEventListener('animationend', () => go(idx === items.length - 1 ? 0 : idx + 1)));
+    if (reduceMotion) section.classList.add('is-static');
+    let inView = false, focused = false;
+    const syncPause = () => section.classList.toggle('is-paused', !inView || focused || document.hidden);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; syncPause(); }, { threshold: 0.35 }).observe(pcar);
+    } else inView = true;
+    section.addEventListener('focusin', () => { focused = true; syncPause(); });
+    section.addEventListener('focusout', (e) => { if (!section.contains(e.relatedTarget)) { focused = false; syncPause(); } });
+    document.addEventListener('visibilitychange', syncPause);
+    // Swipe (touch and mouse drag): a horizontal flick of 40px+ moves one card
+    let x0 = null, y0 = 0, dragged = false;
+    pcar.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; dragged = false; });
+    pcar.addEventListener('pointermove', (e) => {
+      if (x0 === null || dragged) return;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - y0)) { dragged = true; go(idx + (dx < 0 ? 1 : -1)); }
+    });
+    const endDrag = () => { x0 = null; setTimeout(() => { dragged = false; }, 0); };
+    pcar.addEventListener('pointerup', endDrag);
+    pcar.addEventListener('pointercancel', endDrag);
+    pcar.addEventListener('dragstart', (e) => e.preventDefault());
+    syncPause();
+    go(idx);
+  }
+
   /* ---------- Count-up stats + reveal on scroll ---------- */
   const fmt = (n, el) => {
     const s = el.dataset.format === 'comma' ? n.toLocaleString('en-US') : String(n);

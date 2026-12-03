@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/photos/hero.avif" type="image/avif" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=12022010">
+  <link rel="stylesheet" href="css/styles.css?v=12031200">
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -188,64 +188,80 @@
     <!-- Featured programmes -->
     <section class="programs" aria-labelledby="programsTitle">
       <div class="container">
-        <div class="section-head reveal">
-          <div class="section-head__titles">
-            <span class="eyebrow eyebrow--violet">What we do</span>
-            <h2 class="h-section" id="programsTitle">Featured programs</h2>
-          </div>
-          <a class="btn" href="/what-we-do/programmes">See all <img src="assets/arrow-right-white.svg" alt="" width="20" height="20"></a>
+        <div class="programs__head reveal">
+          <span class="eyebrow eyebrow--violet">What we do</span>
+          <h2 class="h-section" id="programsTitle">Featured programs</h2>
+          <p class="programs__intro">Oando Foundation is addressing issues of universality, equity, quality education and supporting infrastructural development through its Adopt-A-School Initiative (AASI).</p>
+        </div>
+        <div class="pcar__controls">
+          <button class="round-btn round-btn--grey" type="button" data-pcar="prev" aria-label="Previous programme"><img class="flip" src="assets/chev-dark-next.svg" alt="" width="20" height="20"></button>
+          <div class="pcar__pager" role="group" aria-label="Choose a programme"><button type="button" class="pcar__dot" aria-label="Show Teacher Training"><span class="pcar__fill"></span></button><button type="button" class="pcar__dot" aria-label="Show Adopt-A-School Initiative"><span class="pcar__fill"></span></button><button type="button" class="pcar__dot is-active" aria-label="Show Scholarships" aria-current="true"><span class="pcar__fill"></span></button><button type="button" class="pcar__dot" aria-label="Show Green Youth Upskilling"><span class="pcar__fill"></span></button><button type="button" class="pcar__dot" aria-label="Show Early Childhood Care"><span class="pcar__fill"></span></button></div>
+          <button class="round-btn round-btn--grey" type="button" data-pcar="next" aria-label="Next programme"><img src="assets/chev-dark-next.svg" alt="" width="20" height="20"></button>
         </div>
       </div>
-      <div class="track track--bleed" data-lag id="programTrack" tabindex="0" aria-label="Featured programmes">
-          <a class="program-card" href="/what-we-do/programmes/teacher-training">
-            <picture><source type="image/avif" srcset="assets/photos/programs/teacher-training.avif"><img class="program-card__img" src="assets/photos/programs/teacher-training.jpg" alt="" loading="lazy"></picture>
-            <div class="program-card__overlay"><div class="program-card__body">
-              <h3 class="program-card__title">Teacher Training</h3>
-              <p class="program-card__text">To date, over 2,169 teachers have been trained across our adopted schools.</p>
-              <span class="read-more">Read more <img src="assets/arrow-right-muted.svg" alt="" width="20" height="20"></span>
-            </div></div>
-          </a>
-          <a class="program-card" href="/what-we-do/programmes/adopt-a-school">
-            <picture><source type="image/avif" srcset="assets/photos/programs/adopt-a-school.avif"><img class="program-card__img" src="assets/photos/programs/adopt-a-school.jpg" alt="" loading="lazy"></picture>
-            <div class="program-card__overlay"><div class="program-card__body">
-              <h3 class="program-card__title">Adopt-A-School Initiative</h3>
-              <p class="program-card__text">Whole-school improvement in 88 adopted public primary schools across Nigeria.</p>
-              <span class="read-more">Read more <img src="assets/arrow-right-muted.svg" alt="" width="20" height="20"></span>
-            </div></div>
-          </a>
-          <a class="program-card" href="/what-we-do/programmes/scholarships">
-            <picture><source type="image/avif" srcset="assets/photos/programs/scholarships.avif"><img class="program-card__img" src="assets/photos/programs/scholarships.jpg" alt="" loading="lazy"></picture>
-            <div class="program-card__overlay"><div class="program-card__body">
-              <h3 class="program-card__title">Scholarships</h3>
-              <p class="program-card__text">1,165 scholarships awarded to help children stay in school.</p>
-              <span class="read-more">Read more <img src="assets/arrow-right-muted.svg" alt="" width="20" height="20"></span>
-            </div></div>
-          </a>
-          <a class="program-card" href="/what-we-do/programmes/green-youth-upskilling">
-            <picture><source type="image/avif" srcset="assets/photos/programs/green-youth.avif"><img class="program-card__img" src="assets/photos/programs/green-youth.jpg" alt="" loading="lazy"></picture>
-            <div class="program-card__overlay"><div class="program-card__body">
-              <h3 class="program-card__title">Green Youth Upskilling</h3>
-              <p class="program-card__text">Technical and entrepreneurial skills for young people in the green economy.</p>
-              <span class="read-more">Read more <img src="assets/arrow-right-muted.svg" alt="" width="20" height="20"></span>
-            </div></div>
-          </a>
-          <a class="program-card" href="/what-we-do/programmes/early-childhood-care">
-            <picture><source type="image/avif" srcset="assets/photos/programs/early-childhood.avif"><img class="program-card__img" src="assets/photos/programs/early-childhood.jpg" alt="" loading="lazy"></picture>
-            <div class="program-card__overlay"><div class="program-card__body">
-              <h3 class="program-card__title">Early Childhood Care</h3>
-              <p class="program-card__text">Play-based learning that gives the youngest pupils a strong start.</p>
-              <span class="read-more">Read more <img src="assets/arrow-right-muted.svg" alt="" width="20" height="20"></span>
-            </div></div>
-          </a>
-      </div>
-      <div class="container">
-        <div class="carousel-controls" data-carousel="programTrack">
-          <div class="arrows">
-            <button class="round-btn round-btn--grey" data-dir="-1" aria-label="Previous programmes"><img class="flip" src="assets/chev-dark-next.svg" alt="" width="20" height="20"></button>
-            <button class="round-btn round-btn--grey" data-dir="1" aria-label="Next programmes"><img src="assets/chev-dark-next.svg" alt="" width="20" height="20"></button>
-          </div>
-          <div class="pager" aria-hidden="true"></div>
-        </div>
+      <div class="pcar" id="programCarousel" style="--i:2" aria-roledescription="carousel" aria-label="Featured programmes">
+        <ul class="pcar__track" data-lag="fast">
+          <li class="pcar__item" data-index="0">
+            <a class="pcar__card" href="/what-we-do/programmes/teacher-training">
+              <span class="pcar__media">
+                <picture><source type="image/avif" srcset="assets/photos/programs/teacher-training.avif"><img src="assets/photos/programs/teacher-training.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
+                <span class="pcar__title">Teacher Training</span>
+              </span>
+              <span class="pcar__body">
+                <span class="pcar__text">Nigeria has by far the largest teacher-student gap to fill than any country in the world. It has been estimated that 212,000 additional teachers are needed annually in order to realize Universal Primary Education targets.</span>
+                <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+          <li class="pcar__item" data-index="1">
+            <a class="pcar__card" href="/what-we-do/programmes/adopt-a-school">
+              <span class="pcar__media">
+                <picture><source type="image/avif" srcset="assets/photos/programs/adopt-a-school.avif"><img src="assets/photos/programs/adopt-a-school.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
+                <span class="pcar__title">Adopt-A-School Initiative</span>
+              </span>
+              <span class="pcar__body">
+                <span class="pcar__text">Whole-school improvement in 88 adopted public primary schools across Nigeria: classrooms, water and sanitation, libraries and ICT centres.</span>
+                <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+          <li class="pcar__item is-active" data-index="2">
+            <a class="pcar__card" href="/what-we-do/programmes/scholarships">
+              <span class="pcar__media">
+                <picture><source type="image/avif" srcset="assets/photos/programs/scholarships.avif"><img src="assets/photos/programs/scholarships.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
+                <span class="pcar__title">Scholarships</span>
+              </span>
+              <span class="pcar__body">
+                <span class="pcar__text">1,165 scholarships awarded so far, helping bright children from low-income homes stay in school and move on to secondary and tertiary education.</span>
+                <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+          <li class="pcar__item" data-index="3">
+            <a class="pcar__card" href="/what-we-do/programmes/green-youth-upskilling">
+              <span class="pcar__media">
+                <picture><source type="image/avif" srcset="assets/photos/programs/green-youth.avif"><img src="assets/photos/programs/green-youth.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
+                <span class="pcar__title">Green Youth Upskilling</span>
+              </span>
+              <span class="pcar__body">
+                <span class="pcar__text">Technical and entrepreneurial skills that prepare young Nigerians for jobs and businesses in the green economy.</span>
+                <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+          <li class="pcar__item" data-index="4">
+            <a class="pcar__card" href="/what-we-do/programmes/early-childhood-care">
+              <span class="pcar__media">
+                <picture><source type="image/avif" srcset="assets/photos/programs/early-childhood.avif"><img src="assets/photos/programs/early-childhood.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
+                <span class="pcar__title">Early Childhood Care</span>
+              </span>
+              <span class="pcar__body">
+                <span class="pcar__text">Play-based early learning that gives the youngest pupils a strong start, with trained caregivers and child-friendly classrooms.</span>
+                <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+              </span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -408,7 +424,7 @@
   <script src="js/vendor/ScrollTrigger-3.13.0.min.js" defer></script>
   <script src="js/vendor/SplitText-3.13.0.min.js" defer></script>
   <script src="js/vendor/lenis-1.3.4.min.js" defer></script>
-  <script src="js/main.js?v=12022010" defer></script>
-  <script src="js/motion.js?v=12022010" defer></script>
+  <script src="js/main.js?v=12031200" defer></script>
+  <script src="js/motion.js?v=12031200" defer></script>
 </body>
 </html>
