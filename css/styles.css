@@ -173,20 +173,21 @@ body.menu-open .menu__label {
 }
 
 /* Accordion (opens on hover with a mouse, on tap/Enter otherwise — see main.js):
-   open heading slides right behind a marker line, its links unfold, the rest dim to 20% */
+   open heading slides right behind a gold oval marker (Figma "menu" frame: 22×28px, tilted
+   20°, #F2B300), its links unfold, the rest dim to 20% */
 .menu__trigger::before {
-  content: ""; position: absolute; left: 0; top: 50%; width: 2.25rem; height: 2px; margin-top: -1px;
-  background: var(--sun-yellow); transform: scaleX(0); transform-origin: left;
-  transition: transform .25s ease;
+  content: ""; position: absolute; left: 0.87rem; top: 50%; width: 1.384rem; height: 1.778rem;
+  margin: -0.889rem 0 0; border-radius: 50%; background: #f2b300;
+  transform: rotate(20deg) scale(0); transition: transform .25s ease;
 }
-.menu__item.is-open > .menu__trigger::before { transform: scaleX(1); transition: transform .45s var(--ease-snap) .1s; }
-.menu__item.is-open > .menu__trigger .menu__mask { transform: translate3d(3.25rem, 0, 0); transition-duration: .6s; }
+.menu__item.is-open > .menu__trigger::before { transform: rotate(20deg) scale(1); transition: transform .5s var(--ease-snap) .1s; }
+.menu__item.is-open > .menu__trigger .menu__mask { transform: translate3d(1.9rem, 0, 0); transition-duration: .6s; }
 .menu__list:has(.is-open) > .menu__item:not(.is-open) { opacity: .2; }
 .menu__list:has(.is-open) > .menu__item:not(.is-open):focus-within { opacity: 1; }
 
 .menu__sub { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease-snap); }
 .menu__sub > ul {
-  overflow: hidden; display: flex; flex-direction: column; gap: 0.75rem; padding: 0 0 0 3.25rem;
+  overflow: hidden; display: flex; flex-direction: column; gap: 0.75rem; padding: 0 0 0 2.25rem;
   visibility: hidden; transition: padding .35s var(--ease-snap), visibility 0s linear .35s;
 }
 .menu__item.is-open .menu__sub { grid-template-rows: 1fr; transition-duration: .6s; }
@@ -270,7 +271,7 @@ body.menu-open .menu__label {
 .hero__pause:focus-visible { outline: 2px solid var(--white); outline-offset: 0.25rem; border-radius: 50%; }
 
 /* ---------- Impact ---------- */
-.impact { position: relative; background: var(--deep-violet); color: var(--white); }
+.impact { position: relative; background: var(--night-violet); color: var(--white); }
 /* Dashed column lines drawn on the same 4-column grid as .stats, so each stat's
    yellow line sits exactly on a dashed line at every width. */
 .impact__grid {
@@ -303,7 +304,7 @@ body.menu-open .menu__label {
 .pillar:nth-child(2) { margin-top: 4.5rem; }
 .pillar:nth-child(3) { margin-top: 9rem; }
 .pillar {
-  background: var(--deep-violet); color: var(--white); padding: 1.5rem;
+  background: var(--night-violet); color: var(--white); padding: 1.5rem;
   display: flex; flex-direction: column; gap: 5rem;
 }
 .pillar__body { display: flex; flex-direction: column; gap: 0.5rem; }
