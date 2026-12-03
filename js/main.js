@@ -80,44 +80,64 @@
   overlay.addEventListener('click', closeAllGroups);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllGroups(); });
 
-  /* ---------- Hero slideshow ---------- */
+  /* ---------- Hero slideshow (Lucid-style crossfade) ---------- */
+  // Each slide has its own media layer: a poster (the video's exact first frame, or the photo)
+  // plus its video, if it has one. Changing slide fades the new layer in on top over FADE_MS
+  // while the old one stays fully visible underneath, so the picture never dips to black or
+  // to another slide's photo. Once covered, the old layer is hidden and its video paused.
   const hero = $('#hero');
   const slides = $$('.hero__slide', hero);
+  const layers = $$('.hero__layer', hero);
   const dots = $$('.dots button', hero);
-  const SLIDE_MS = 6000;
+  const SLIDE_MS = 6000, FADE_MS = 1000;
   hero.style.setProperty('--slide-ms', SLIDE_MS + 'ms');
+  hero.style.setProperty('--fade-ms', FADE_MS + 'ms');
   const ring = $('.ring__progress', hero);
-  // One <video> per clip: each clip downloads once and stays buffered, instead of
-  // re-downloading every time the slideshow swaps the source of a single element
-  const videoTpl = $('.hero__video', hero);
-  const videos = new Map();
-  const videoFor = (src) => {
-    if (!videos.has(src)) {
-      const v = videos.size ? videoTpl.cloneNode(false) : videoTpl;
-      if (v !== videoTpl) videoTpl.after(v);
-      v.src = src;
-      videos.set(src, v);
-    }
-    return videos.get(src);
-  };
-  const pauseVideos = () => videos.forEach((v) => v.pause());
-  // Play the active slide's background video (if it has one); otherwise fade back to the photo.
-  // Videos wait for the page (photo, fonts, scripts) to finish loading so they don't compete with it
-  let pageLoaded = document.readyState === 'complete';
-  if (!pageLoaded) window.addEventListener('load', () => { pageLoaded = true; syncVideo(); }, { once: true });
-  const syncVideo = () => {
-    const src = slides[current].dataset.video;
-    if (!pageLoaded) return;
-    const video = src && !reduceMotion ? videoFor(src) : null;
-    videos.forEach((v) => { if (v !== video) { v.classList.remove('is-on'); v.pause(); } });
-    if (!video || !playing) return;
-    video.play().then(() => video.classList.add('is-on')).catch(() => video.classList.remove('is-on'));
-  };
   let current = 0, timer = null, playing = !reduceMotion;
   let remaining = SLIDE_MS, startedAt = 0; // lets pause/resume continue mid-slide
+  // Videos wait for the page (poster, fonts, scripts) to finish loading so they don't compete with it
+  let pageLoaded = document.readyState === 'complete';
 
+  const videoOf = (k) => $('video', layers[k]);
+  // Attach a layer's video source the first time it's needed; each clip then stays buffered
+  const loadVideo = (k) => {
+    const v = videoOf(k);
+    if (!v || reduceMotion || v.getAttribute('src')) return v;
+    v.preload = 'auto';
+    v.src = layers[k].dataset.video;
+    v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
+    return v;
+  };
+  const syncVideos = () => {
+    layers.forEach((l, k) => {
+      const v = videoOf(k);
+      if (!v) return;
+      if (k === current && playing && pageLoaded && !reduceMotion) loadVideo(k).play().catch(() => {});
+      else if (k === current || !l.classList.contains('is-prev')) v.pause(); // the fading-out layer keeps moving
+    });
+    // Warm up the next slide's video so it's ready (first frame decoded) when we get there
+    if (pageLoaded) loadVideo((current + 1) % slides.length);
+  };
+  if (!pageLoaded) window.addEventListener('load', () => { pageLoaded = true; syncVideos(); }, { once: true });
+
+  const fadeTimers = new Map();
   const show = (i) => {
-    current = (i + slides.length) % slides.length;
+    const next = (i + slides.length) % slides.length;
+    if (next !== current) {
+      const old = layers[current];
+      old.classList.remove('is-active');
+      old.classList.add('is-prev');
+      clearTimeout(fadeTimers.get(old));
+      fadeTimers.set(old, setTimeout(() => { old.classList.remove('is-prev'); syncVideos(); }, FADE_MS));
+      const v = videoOf(next);
+      if (v && v.getAttribute('src')) try { v.currentTime = 0; } catch (e) { /* not seekable yet */ }
+    }
+    current = next;
+    const layer = layers[current];
+    clearTimeout(fadeTimers.get(layer));
+    layer.classList.remove('is-prev');
+    layer.classList.add('is-active');
+    hero.classList.toggle('has-video', !!layer.dataset.video);
     slides.forEach((s, k) => {
       const on = k === current;
       s.classList.toggle('is-active', on);
@@ -133,7 +153,7 @@
       d.setAttribute('aria-selected', String(k === current));
     });
     remaining = SLIDE_MS;
-    syncVideo();
+    syncVideos();
     schedule();
   };
   const schedule = () => {
@@ -147,7 +167,7 @@
     playing = p;
     hero.classList.toggle('is-playing', p);
     $('#heroPause').setAttribute('aria-label', p ? 'Pause slideshow' : 'Play slideshow');
-    if (p) syncVideo(); else pauseVideos(); // pause freezes the video frame too
+    syncVideos(); // pausing freezes the video frame too
     schedule();
   };
   dots.forEach((d, k) => d.addEventListener('click', () => show(k)));

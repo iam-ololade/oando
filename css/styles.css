@@ -212,17 +212,26 @@ body.menu-open .menu__label {
 .hero__media { position: absolute; inset: 0 0 auto 0; height: 67.5rem; }
 .hero__media img { width: 100%; height: 100%; object-fit: cover; }
 /* Background video: fades in over the photo for slides that have data-video; the photo stays as fallback */
-.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+/* One media layer per slide, stacked (Lucid-style). The incoming layer fades in on top over
+   --fade-ms while the outgoing one stays fully visible underneath (.is-prev), so the picture
+   never dips; once covered, the old layer is hidden instantly. */
+.hero__layer { position: absolute; inset: 0; opacity: 0; visibility: hidden; z-index: 0; }
+.hero__layer.is-prev { opacity: 1; visibility: visible; z-index: 1; }
+.hero__layer.is-active { opacity: 1; visibility: visible; z-index: 2; transition: opacity var(--fade-ms, 1s) ease-in-out; }
+/* Video sits over its own first-frame poster and fades in once it is actually playing */
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; }
 .hero__video.is-on { opacity: 1; }
-.hero__media::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.6); mix-blend-mode: color-burn; }
+.hero__media::after { content: ""; position: absolute; inset: 0; z-index: 3; background: rgba(0,0,0,.6); mix-blend-mode: color-burn; }
 .hero__inner { position: relative; height: 100%; }
 .hero__copy {
   position: absolute; left: var(--gutter); bottom: 4rem; width: 31.25rem;
   display: flex; flex-direction: column; gap: 3rem;
 }
 .hero__slides { display: grid; }
-.hero__slide { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 2rem; opacity: 0; visibility: hidden; transform: translateY(0.75rem); transition: opacity .6s ease, transform .6s ease, visibility .6s; }
-.hero__slide.is-active { opacity: 1; visibility: visible; transform: none; }
+/* Copy: the outgoing text leaves at once; the new text rises 1rem and fades in after a beat */
+.hero__slide { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 2rem; opacity: 0; visibility: hidden; }
+.hero__slide.is-active { opacity: 1; visibility: visible; animation: hero-copy-in .8s ease-out .3s both; }
+@keyframes hero-copy-in { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
 .hero__text { display: flex; flex-direction: column; gap: 0.75rem; }
 .hero__title { font-size: 2.5rem; font-weight: 500; line-height: 1.1; letter-spacing: .8px; max-width: 29.4375rem; }
 .hero__lede { font-size: 1rem; font-weight: 500; line-height: 1.5; letter-spacing: .32px; text-transform: capitalize; width: 34.125rem; max-width: calc(100vw - 2 * var(--gutter)); }
@@ -238,7 +247,9 @@ body.menu-open .menu__label {
 @keyframes dot-progress { from { width: 1rem; } to { width: 100%; } }
 
 .hero__arrows { position: absolute; right: var(--gutter); bottom: 4rem; display: flex; gap: 0.5rem; }
-.hero__pause { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); width: 2.25rem; height: 2.25rem; }
+.hero__pause { position: absolute; right: var(--gutter); top: 50%; transform: translateY(-50%); width: 2.25rem; height: 2.25rem; transition: opacity .4s ease, visibility .4s; }
+/* The pause control (and its progress ring) only shows on slides that have a video */
+.hero:not(.has-video) .hero__pause { opacity: 0; visibility: hidden; pointer-events: none; }
 /* Progress ring: fills over one slide, freezes on pause, restarts per slide */
 .ring { display: block; width: 2.375rem; height: 2.375rem; overflow: visible; }
 .ring__track { fill: none; stroke: rgba(255,255,255,.4); stroke-width: 1; }
