@@ -22,8 +22,8 @@ routes like `/about` that don't exist yet; they'll 404 until those pages are bui
 - Locally: in this folder run `python3 -m http.server 8000`, then open http://localhost:8000
   (double-clicking `index.html` mostly works, but the videos and scroll effects need a server).
 
-The page loads GSAP, ScrollTrigger, SplitText and Lenis from cdn.jsdelivr.net, so it needs an
-internet connection for smooth scrolling and scroll effects (it still reads fine without them).
+GSAP, ScrollTrigger, SplitText and Lenis are bundled in `js/vendor/` (file names carry the
+version, so they can be cached for a year). Only the Inter Tight font comes from Google Fonts.
 
 ## Structure
 - `index.html` – page markup (links follow the agreed sitemap routes)
