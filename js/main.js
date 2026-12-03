@@ -189,7 +189,7 @@
   // The active card grows and the row slides to centre it (CSS, driven by --i).
   // Autoplay: the active pager pill fills over 5s; when that animation ends we advance,
   // rewinding to the first card after the last. Paused off screen, in a hidden tab,
-  // or while keyboard focus is inside. Arrows grey out at either end.
+  // or while keyboard (not mouse/touch) focus is inside. Arrows grey out at either end.
   const pcar = $('#programCarousel');
   if (pcar) {
     const section = pcar.closest('.programs');
@@ -228,7 +228,9 @@
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => { inView = e.isIntersecting; syncPause(); }, { threshold: 0.35 }).observe(pcar);
     } else inView = true;
-    section.addEventListener('focusin', () => { focused = true; syncPause(); });
+    // Clicking a card, dot or arrow also focuses it, which used to pause autoplay. Now only
+    // keyboard focus (:focus-visible) pauses; mouse and touch clicks keep the timer running.
+    section.addEventListener('focusin', (e) => { focused = e.target.matches(':focus-visible'); syncPause(); });
     section.addEventListener('focusout', (e) => { if (!section.contains(e.relatedTarget)) { focused = false; syncPause(); } });
     document.addEventListener('visibilitychange', syncPause);
     // Swipe (touch and mouse drag): a horizontal flick of 40px+ moves one card
