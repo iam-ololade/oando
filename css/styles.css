@@ -75,11 +75,10 @@ ul { list-style: none; margin: 0; padding: 0; }
   display: inline-flex; align-items: flex-start; gap: 2px;
   font-size: 1rem; line-height: 1.2; letter-spacing: .64px; text-transform: uppercase;
 }
-.eyebrow::before { content: ""; width: 0.5rem; height: 0.5rem; flex: none; background: var(--sunrise-orange); }
-.eyebrow--yellow { color: var(--sun-yellow); }
-.eyebrow--yellow::before { background: var(--sun-yellow); }
+/* Marker: small orange oval tilted 20° to the right, like the menu marker */
+.eyebrow::before { content: ""; width: 0.34rem; height: 0.5rem; margin: 0.125rem 0.125rem 0 0.125rem; flex: none; border-radius: 50%; background: var(--sunrise-orange); rotate: 20deg; }
+.eyebrow--orange { color: var(--sunrise-orange); }
 .eyebrow--violet { color: var(--deep-violet); }
-.eyebrow--light { color: var(--border-light); }
 .eyebrow--white { color: var(--white); }
 
 .h-section { font-size: 2.5rem; font-weight: 500; line-height: 1.2; }
@@ -276,9 +275,9 @@ body.menu-open .menu__label {
 .hero__pause:focus-visible { outline: 2px solid var(--white); outline-offset: 0.25rem; border-radius: 50%; }
 
 /* ---------- Impact ---------- */
-.impact { position: relative; background: var(--night-violet); color: var(--white); }
+.impact { position: relative; background: var(--deep-violet); color: var(--white); }
 /* Dashed column lines drawn on the same 4-column grid as .stats, so each stat's
-   yellow line sits exactly on a dashed line at every width. */
+   orange line sits exactly on a dashed line at every width. */
 .impact__grid {
   position: absolute; inset: 0 var(--gutter); pointer-events: none;
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -294,7 +293,7 @@ body.menu-open .menu__label {
 .impact__head { display: flex; flex-direction: column; gap: 1.25rem; padding-inline: 1.5rem; }
 .impact__title { font-size: 2.5rem; font-weight: 500; line-height: 1; width: 26.8125rem; max-width: 100%; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.stat { border-left: 1px solid var(--sun-yellow); padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.stat { border-left: 1px solid var(--sunrise-orange); padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
 .stat__num { font-size: 4rem; font-weight: 500; line-height: normal; font-variant-numeric: tabular-nums; }
 .stat__label { font-size: 1.125rem; line-height: 1.2; color: var(--muted-violet); }
 
@@ -309,7 +308,7 @@ body.menu-open .menu__label {
 .pillar:nth-child(2) { margin-top: 4.5rem; }
 .pillar:nth-child(3) { margin-top: 9rem; }
 .pillar {
-  background: var(--night-violet); color: var(--white); padding: 1.5rem;
+  background: var(--deep-violet); color: var(--white); padding: 1.5rem;
   display: flex; flex-direction: column; gap: 5rem;
 }
 .pillar__body { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -445,6 +444,7 @@ body.menu-open .menu__label {
   background: linear-gradient(0deg, rgba(0,0,0,.5) 31.731%, rgba(0,0,0,0) 100%);
 }
 .regions__stats { display: grid; grid-template-columns: 1fr 1fr; width: 100%; color: var(--white); }
+.regions__stats .stat { border-left-color: var(--sun-yellow); }
 .regions__stats .stat__num { font-size: 3rem; }
 .regions__stats .stat__label { color: var(--white); }
 
@@ -484,9 +484,14 @@ body.menu-open .menu__label {
   position: relative; height: 100%; display: flex; align-items: center; justify-content: center; padding: 5.0625rem 1.5rem;
   background: rgba(0,0,0,.5); backdrop-filter: blur(1px); -webkit-backdrop-filter: blur(1px);
 }
-.cta__content { width: 27.25rem; max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; text-align: center; }
-.cta__titles { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
-.cta__title { font-size: 2.5rem; font-weight: 500; line-height: 1.1; letter-spacing: .8px; }
+.cta__content { width: 33.5rem; max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2.5rem; text-align: center; }
+.cta__titles { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.cta__title { font-size: 2.5rem; font-weight: 500; line-height: 1.1; }
+.cta__lede { font-size: 1.25rem; line-height: 1.1; }
+.cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+/* White button with night-violet text (Take action banner) */
+.btn--light { background: var(--white); color: var(--night-violet); }
+.btn--light:hover { filter: none; background: #f1eef7; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--night-violet); color: var(--white); }
