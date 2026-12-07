@@ -165,7 +165,7 @@ body.menu-open .menu__top, body.menu-open .menu__foot { opacity: 1; transition: 
 .menu__label {
   display: block; transform: translate3d(0, 130%, 0);
   /* close: drop bottom item first */
-  transition: transform .35s var(--ease-out) calc((4 - var(--i, 0)) * 25ms);
+  transition: transform .35s var(--ease-out) calc((5 - var(--i, 0)) * 25ms);
 }
 body.menu-open .menu__label {
   transform: none;
