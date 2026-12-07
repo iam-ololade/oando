@@ -489,9 +489,14 @@ body.menu-open .menu__label {
 .cta__title { font-size: 2.5rem; font-weight: 500; line-height: 1.1; }
 .cta__lede { font-size: 1.25rem; line-height: 1.1; }
 .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
-/* White button with night-violet text (Take action banner) */
-.btn--light { background: var(--white); color: var(--night-violet); }
-.btn--light:hover { filter: none; background: #f1eef7; }
+/* White button with night-violet text (Take action banner); on hover it becomes the gradient button.
+   The gradient sits on a layer behind the label and fades in, since gradients can't transition directly. */
+.btn--light { position: relative; isolation: isolate; background: var(--white); color: var(--night-violet); transition: color .3s ease, transform .2s ease; }
+.btn--light::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cta-gradient); opacity: 0; transition: opacity .3s ease; }
+.btn--light img { transition: transform .2s ease, filter .3s ease; }
+.btn--light:hover, .btn--light:focus-visible { filter: none; color: var(--white); }
+.btn--light:hover::before, .btn--light:focus-visible::before { opacity: 1; }
+.btn--light:hover img, .btn--light:focus-visible img { filter: brightness(0) invert(1); }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--night-violet); color: var(--white); }
