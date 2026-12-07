@@ -173,11 +173,11 @@ body.menu-open .menu__label {
 
 /* Accordion (opens on hover with a mouse, on tap/Enter otherwise — see main.js):
    open heading slides right behind a gold oval marker (Figma "menu" frame: 22×28px, tilted
-   20°, #F2B300), its links unfold, the rest dim to 20%. The marker grows in while turning
+   20°, orange #F78E32), its links unfold, the rest dim to 20%. The marker grows in while turning
    15° clockwise; the heading stops 0.5rem (8px) past the oval's tilted outline. */
 .menu__trigger::before {
   content: ""; position: absolute; left: 0.26rem; top: 50%; width: 1.384rem; height: 1.778rem;
-  margin: -0.889rem 0 0; border-radius: 50%; background: #f2b300;
+  margin: -0.889rem 0 0; border-radius: 50%; background: var(--sunrise-orange);
   rotate: 5deg; scale: 0; transition: scale .25s ease, rotate .25s ease;
 }
 .menu__item.is-open > .menu__trigger::before {
@@ -197,7 +197,7 @@ body.menu-open .menu__label {
 .menu__item.is-open .menu__sub { grid-template-rows: 1fr; transition-duration: .6s; }
 .menu__item.is-open .menu__sub > ul { padding-bottom: 1.5rem; visibility: visible; transition: padding .6s var(--ease-snap), visibility 0s; }
 .menu__sub a { font-size: 0.875rem; font-weight: 500; line-height: 1.2; color: var(--white); }
-.menu__sub a:hover { color: var(--sun-yellow); }
+.menu__sub a:hover { color: var(--sunrise-orange); }
 .menu__foot {
   display: flex; align-items: center; justify-content: space-between;
   padding: 1.25rem 2.5rem; border-top: 1px solid rgba(255,255,255,.15);
