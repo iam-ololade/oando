@@ -533,7 +533,18 @@ body.menu-open .menu__label {
 }
 .site-footer__legal { display: flex; align-items: center; gap: 0.75rem; }
 .site-footer__legal a:hover { color: var(--white); }
-.spectrum { height: 0.75rem; background: var(--spectrum); }
+/* Footer stripe: 7 slices of the spectrum. Past the end of the page they stretch up
+   (tallest in the middle) and spring back — see js/motion.js "Footer pull". */
+.spectrum-pull { position: relative; height: 0.75rem; }
+.spectrum-pull__bars { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; gap: 2px; pointer-events: none; z-index: 40; }
+.spectrum-pull__bars.is-pinned { position: fixed; }
+.spectrum-pull__bars span {
+  flex: 1; height: 0.75rem; transform-origin: 50% 100%; will-change: transform;
+  background: var(--spectrum); background-size: 700% 100%; background-position: calc(var(--i) * 100% / 6) 0;
+}
+/* Extra scroll room the bars stretch into (desktop only; JS switches it on) */
+.spectrum-pull__space { display: none; height: 40vh; }
+.has-pull .spectrum-pull__space { display: block; }
 
 /* ---------- Smooth scroll (Lenis) ---------- */
 html.lenis, html.lenis body { height: auto; }
