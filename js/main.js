@@ -219,6 +219,25 @@
       prevN.disabled = ni === 0;
       nextN.disabled = ni === cards.length - 1;
     };
+    // Lock the row to the tallest a featured card can get, so the section never changes height
+    // (titles wrap to different line counts) and nothing below it jumps when the arrows are used.
+    const lockHeight = () => {
+      ncar.classList.add('is-measuring');
+      ncar.style.minHeight = '';
+      let max = 0;
+      cards.forEach((c) => {
+        const was = c.classList.contains('is-active');
+        c.classList.add('is-active');
+        max = Math.max(max, c.offsetHeight);
+        c.classList.toggle('is-active', was);
+      });
+      ncar.style.minHeight = Math.ceil(max) + 'px';
+      ncar.offsetHeight; // flush before re-enabling transitions
+      ncar.classList.remove('is-measuring');
+    };
+    lockHeight();
+    if (document.fonts) document.fonts.ready.then(lockHeight);
+    let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(lockHeight, 150); });
     prevN.addEventListener('click', () => goN(ni - 1));
     nextN.addEventListener('click', () => goN(ni + 1));
     // Swipe / drag: a horizontal flick of 40px+ moves one story

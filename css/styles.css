@@ -484,6 +484,7 @@ body.menu-open .menu__label {
   transition: width .6s var(--pcar-ease, cubic-bezier(.625,.05,0,1));
 }
 .news-card.is-active { width: var(--W); }
+.ncar.is-measuring .news-card, .ncar.is-measuring .news-card__title { transition: none; }
 .news-card__media { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface-muted); }
 .news-card__img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .news-card:hover .news-card__img { transform: scale(1.04); }
