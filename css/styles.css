@@ -321,7 +321,7 @@ body.menu-open .menu__label {
 .pillar__text { font-size: 1rem; line-height: 1.5; letter-spacing: .04em; color: var(--card-body); max-width: 24rem; }
 
 /* ---------- Programmes ---------- */
-.programs { padding: 6.25rem 0; overflow: hidden; }
+.programs { padding: 5rem 0; overflow: hidden; }
 .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
 .section-head__titles { display: flex; flex-direction: column; gap: 1.25rem; max-width: 100%; }
 .track {
@@ -340,7 +340,7 @@ body.menu-open .menu__label {
 
 .pcar {
   --w: 20rem; --W: 31.25rem; --gap: 1.5rem;
-  margin-top: 5rem; position: relative;
+  margin-top: 4rem; position: relative;
 }
 .programs { --pcar-ease: cubic-bezier(.625, .05, 0, 1); }
 .pcar__track {
@@ -362,7 +362,7 @@ body.menu-open .menu__label {
 .pcar__desc { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
 /* Description fades up under the active card once it has grown */
 .pcar__body {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding-top: 1.5rem;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding-top: 1.25rem;
   opacity: 0; translate: 0 0.75rem; visibility: hidden;
   transition: opacity .25s ease, translate .25s ease, visibility 0s linear .25s;
 }
