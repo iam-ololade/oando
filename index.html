@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/photos/hero-1-poster.avif" type="image/avif" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=12081300">
+  <link rel="stylesheet" href="css/styles.css?v=12091000">
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -201,76 +201,129 @@
     <!-- Featured programmes -->
     <section class="programs" aria-labelledby="programsTitle">
       <div class="container">
-        <div class="programs__head reveal">
-          <span class="eyebrow eyebrow--violet">What we do</span>
-          <h2 class="h-section" id="programsTitle">Featured programs</h2>
-          <p class="programs__intro">Oando Foundation is addressing issues of universality, equity, quality education and supporting infrastructural development through its Adopt-A-School Initiative (AASI).</p>
-        </div>
-        <div class="pcar__controls">
-          <button class="round-btn round-btn--grey" type="button" data-pcar="prev" aria-label="Previous programme"><img class="flip" src="assets/chev-dark-next.svg" alt="" width="20" height="20"></button>
-          <div class="pcar__pager" role="group" aria-label="Choose a programme"><button type="button" class="pcar__dot" aria-label="Show Teacher Training"><span class="pcar__fill"></span></button><button type="button" class="pcar__dot" aria-label="Show Adopt-A-School Initiative"><span class="pcar__fill"></span></button><button type="button" class="pcar__dot is-active" aria-label="Show Scholarships" aria-current="true"><span class="pcar__fill"></span></button><button type="button" class="pcar__dot" aria-label="Show Green Youth Upskilling"><span class="pcar__fill"></span></button><button type="button" class="pcar__dot" aria-label="Show Early Childhood Care"><span class="pcar__fill"></span></button></div>
-          <button class="round-btn round-btn--grey" type="button" data-pcar="next" aria-label="Next programme"><img src="assets/chev-dark-next.svg" alt="" width="20" height="20"></button>
+        <div class="programs__top">
+          <div class="programs__head reveal">
+            <span class="eyebrow eyebrow--violet">What we do</span>
+            <h2 class="h-section" id="programsTitle">Featured programs</h2>
+            <p class="programs__intro">Oando Foundation is addressing issues of universality, equity, quality education and supporting infrastructural development through its Adopt-A-School Initiative (AASI).</p>
+          </div>
+          <div class="pcar__controls">
+            <button class="round-btn round-btn--grey" type="button" data-pcar="prev" aria-label="Previous programme"><img class="flip" src="assets/chev-dark-next.svg" alt="" width="20" height="20"></button>
+            <button class="round-btn round-btn--grey" type="button" data-pcar="next" aria-label="Next programme"><img src="assets/chev-dark-next.svg" alt="" width="20" height="20"></button>
+          </div>
         </div>
       </div>
       <div class="pcar" id="programCarousel" style="--i:2" aria-roledescription="carousel" aria-label="Featured programmes">
         <ul class="pcar__track" data-lag="fast">
           <li class="pcar__item" data-index="0">
-            <a class="pcar__card" href="/what-we-do/learnovate/learning">
+            <a class="pcar__card" href="/what-we-do/learnovate/learning/flip" aria-label="LEARNOVATE-FLIP">
               <span class="pcar__media">
                 <picture><source type="image/avif" srcset="assets/photos/programs/teacher-training.avif"><img src="assets/photos/programs/teacher-training.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
-                <span class="pcar__title">Teacher Training</span>
               </span>
               <span class="pcar__body">
-                <span class="pcar__text">Nigeria has by far the largest teacher-student gap to fill than any country in the world. It has been estimated that 212,000 additional teachers are needed annually in order to realize Universal Primary Education targets.</span>
-                <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                <span class="pcar__title">LEARNOVATE-FLIP</span>
+                <span class="pcar__desc">
+                  <span class="pcar__text">Our Foundational Learning Improvement Programme uses Early Grade Reading and Teaching at the Right Level to lift literacy and numeracy in public primary schools across Ebonyi, Plateau, Sokoto and Adamawa.</span>
+                  <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                </span>
               </span>
             </a>
           </li>
           <li class="pcar__item" data-index="1">
-            <a class="pcar__card" href="/what-we-do/adopt-a-school">
+            <a class="pcar__card" href="/what-we-do/learnovate/learning/seed" aria-label="LEARNOVATE-SEED">
               <span class="pcar__media">
-                <picture><source type="image/avif" srcset="assets/photos/programs/adopt-a-school.avif"><img src="assets/photos/programs/adopt-a-school.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
-                <span class="pcar__title">Adopt-A-School Initiative</span>
+                <picture><source type="image/avif" srcset="assets/photos/programs/early-childhood.avif"><img src="assets/photos/programs/early-childhood.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
               </span>
               <span class="pcar__body">
-                <span class="pcar__text">Whole-school improvement in 88 adopted public primary schools across Nigeria: classrooms, water and sanitation, libraries and ICT centres.</span>
-                <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                <span class="pcar__title">LEARNOVATE-SEED</span>
+                <span class="pcar__desc">
+                  <span class="pcar__text">Supporting Early Childhood Education and Development: early childhood care centres in public schools that give pre-primary learners a strong, play-based start.</span>
+                  <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                </span>
               </span>
             </a>
           </li>
           <li class="pcar__item is-active" data-index="2">
-            <a class="pcar__card" href="/what-we-do/special-projects">
+            <a class="pcar__card" href="/what-we-do/learnovate/learning/steam" aria-label="School STEAM Project">
               <span class="pcar__media">
-                <picture><source type="image/avif" srcset="assets/photos/programs/scholarships.avif"><img src="assets/photos/programs/scholarships.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
-                <span class="pcar__title">Scholarships</span>
+                <picture><source type="image/avif" srcset="assets/photos/programs/steam.avif"><img src="assets/photos/programs/steam.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
               </span>
               <span class="pcar__body">
-                <span class="pcar__text">1,165 scholarships awarded so far, helping bright children from low-income homes stay in school and move on to secondary and tertiary education.</span>
-                <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                <span class="pcar__title">School STEAM Project</span>
+                <span class="pcar__desc">
+                  <span class="pcar__text">Hands-on science, technology, engineering, arts and maths. The pilot in 30 public primary schools in Rivers State has reached more than 15,000 pupils.</span>
+                  <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                </span>
               </span>
             </a>
           </li>
           <li class="pcar__item" data-index="3">
-            <a class="pcar__card" href="/what-we-do/learnovate/planet/gyup">
+            <a class="pcar__card" href="/what-we-do/learnovate/planet/cow" aria-label="Clean Our World (COW)">
               <span class="pcar__media">
-                <picture><source type="image/avif" srcset="assets/photos/programs/green-youth.avif"><img src="assets/photos/programs/green-youth.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
-                <span class="pcar__title">Green Youth Upskilling</span>
+                <picture><source type="image/avif" srcset="assets/photos/programs/cow.avif"><img src="assets/photos/programs/cow.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
               </span>
               <span class="pcar__body">
-                <span class="pcar__text">Technical and entrepreneurial skills that prepare young Nigerians for jobs and businesses in the green economy.</span>
-                <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                <span class="pcar__title">Clean Our World (COW)</span>
+                <span class="pcar__desc">
+                  <span class="pcar__text">Environmental education with Sumitomo Chemical that teaches pupils to recycle and care for their surroundings, now in schools across Lagos, FCT Abuja and Delta.</span>
+                  <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                </span>
               </span>
             </a>
           </li>
           <li class="pcar__item" data-index="4">
-            <a class="pcar__card" href="/what-we-do/learnovate/learning">
+            <a class="pcar__card" href="/what-we-do/learnovate/planet/gyup" aria-label="Green Youth Upskilling (GYUP)">
               <span class="pcar__media">
-                <picture><source type="image/avif" srcset="assets/photos/programs/early-childhood.avif"><img src="assets/photos/programs/early-childhood.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
-                <span class="pcar__title">Early Childhood Care</span>
+                <picture><source type="image/avif" srcset="assets/photos/programs/green-youth.avif"><img src="assets/photos/programs/green-youth.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
               </span>
               <span class="pcar__body">
-                <span class="pcar__text">Play-based early learning that gives the youngest pupils a strong start, with trained caregivers and child-friendly classrooms.</span>
-                <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                <span class="pcar__title">Green Youth Upskilling (GYUP)</span>
+                <span class="pcar__desc">
+                  <span class="pcar__text">Training young Nigerians for green jobs in renewable energy and waste management, with ₦20 million in grants awarded to 10 young innovators.</span>
+                  <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="pcar__item" data-index="5">
+            <a class="pcar__card" href="/what-we-do/learnovate/advocacy/psag" aria-label="PSAG Education Cluster">
+              <span class="pcar__media">
+                <picture><source type="image/avif" srcset="assets/photos/programs/psag.avif"><img src="assets/photos/programs/psag.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
+              </span>
+              <span class="pcar__body">
+                <span class="pcar__title">PSAG Education Cluster</span>
+                <span class="pcar__desc">
+                  <span class="pcar__text">We lead the Education Cluster of the Private Sector Advisory Group Nigeria, lining up private-sector action with government priorities for education.</span>
+                  <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="pcar__item" data-index="6">
+            <a class="pcar__card" href="/what-we-do/adopt-a-school" aria-label="Adopt-A-School Initiative">
+              <span class="pcar__media">
+                <picture><source type="image/avif" srcset="assets/photos/programs/adopt-a-school.avif"><img src="assets/photos/programs/adopt-a-school.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
+              </span>
+              <span class="pcar__body">
+                <span class="pcar__title">Adopt-A-School Initiative</span>
+                <span class="pcar__desc">
+                  <span class="pcar__text">Whole-school improvement in 88 adopted public primary schools across Nigeria: classrooms, water and sanitation, libraries and ICT centres.</span>
+                  <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                </span>
+              </span>
+            </a>
+          </li>
+          <li class="pcar__item" data-index="7">
+            <a class="pcar__card" href="/what-we-do/special-projects" aria-label="Special Projects">
+              <span class="pcar__media">
+                <picture><source type="image/avif" srcset="assets/photos/programs/scholarships.avif"><img src="assets/photos/programs/scholarships.jpg" alt="" width="800" height="1000" loading="lazy"></picture>
+              </span>
+              <span class="pcar__body">
+                <span class="pcar__title">Special Projects</span>
+                <span class="pcar__desc">
+                  <span class="pcar__text">Targeted work with partners, from scholarships for bright pupils to enrolling out-of-school children and solar-powered digital learning centres.</span>
+                  <span class="read-more read-more--dark">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
+                </span>
               </span>
             </a>
           </li>
@@ -446,7 +499,7 @@
   <script src="js/vendor/ScrollTrigger-3.13.0.min.js" defer></script>
   <script src="js/vendor/SplitText-3.13.0.min.js" defer></script>
   <script src="js/vendor/lenis-1.3.4.min.js" defer></script>
-  <script src="js/main.js?v=12081300" defer></script>
-  <script src="js/motion.js?v=12081300" defer></script>
+  <script src="js/main.js?v=12091000" defer></script>
+  <script src="js/motion.js?v=12091000" defer></script>
 </body>
 </html>

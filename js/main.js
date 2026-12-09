@@ -207,14 +207,13 @@
 
   /* ---------- Featured programmes carousel (Legora-style) ---------- */
   // The active card grows and the row slides to centre it (CSS, driven by --i).
-  // Autoplay: the active pager pill fills over 5s; when that animation ends we advance,
+  // Autoplay: every 5s the next programme moves to the centre,
   // rewinding to the first card after the last. Paused off screen, in a hidden tab,
   // or while keyboard (not mouse/touch) focus is inside. Arrows grey out at either end.
   const pcar = $('#programCarousel');
   if (pcar) {
     const section = pcar.closest('.programs');
     const items = $$('.pcar__item', pcar);
-    const dotsP = $$('.pcar__dot', section);
     const prevP = $('[data-pcar="prev"]', section), nextP = $('[data-pcar="next"]', section);
     let idx = items.findIndex((it) => it.classList.contains('is-active'));
     if (idx < 0) idx = 0;
@@ -224,31 +223,30 @@
       items.forEach((it, k) => {
         const on = k === idx;
         it.classList.toggle('is-active', on);
-        $('.pcar__card', it).tabIndex = on ? 0 : -1; // Tab reaches the active card; arrows/dots move between them
-      });
-      dotsP.forEach((d, k) => {
-        d.classList.toggle('is-active', k === idx);
-        if (k === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+        $('.pcar__card', it).tabIndex = on ? 0 : -1; // Tab reaches the active card; arrows move between them
       });
       prevP.disabled = idx === 0;
       nextP.disabled = idx === items.length - 1;
+      schedule();
     };
     prevP.addEventListener('click', () => go(idx - 1));
     nextP.addEventListener('click', () => go(idx + 1));
-    dotsP.forEach((d, k) => d.addEventListener('click', () => go(k)));
     // Clicking a side card brings it to the centre instead of following its link
     items.forEach((it, k) => $('.pcar__card', it).addEventListener('click', (e) => {
       if (k !== idx || dragged) { e.preventDefault(); if (!dragged) go(k); }
     }));
-    // Autoplay, timed by the CSS fill animation
-    dotsP.forEach((d) => d.addEventListener('animationend', () => go(idx === items.length - 1 ? 0 : idx + 1)));
-    if (reduceMotion) section.classList.add('is-static');
-    let inView = false, focused = false;
-    const syncPause = () => section.classList.toggle('is-paused', !inView || focused || document.hidden);
+    // Autoplay timer: restarts on every move; stopped while paused and with reduced motion
+    let timer = null, inView = false, focused = false;
+    function schedule() {
+      clearTimeout(timer);
+      if (reduceMotion || section.classList.contains('is-paused')) return;
+      timer = setTimeout(() => go(idx === items.length - 1 ? 0 : idx + 1), 5000);
+    }
+    const syncPause = () => { section.classList.toggle('is-paused', !inView || focused || document.hidden); schedule(); };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => { inView = e.isIntersecting; syncPause(); }, { threshold: 0.35 }).observe(pcar);
     } else inView = true;
-    // Clicking a card, dot or arrow also focuses it, which used to pause autoplay. Now only
+    // Clicking a card or arrow also focuses it, which used to pause autoplay. Now only
     // keyboard focus (:focus-visible) pauses; mouse and touch clicks keep the timer running.
     section.addEventListener('focusin', (e) => { focused = e.target.matches(':focus-visible'); syncPause(); });
     section.addEventListener('focusout', (e) => { if (!section.contains(e.relatedTarget)) { focused = false; syncPause(); } });

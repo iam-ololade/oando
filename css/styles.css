@@ -327,23 +327,11 @@ body.menu-open .menu__label {
 /* Featured programmes carousel (Legora-style): cards sit in one top-aligned row; the active
    card grows to the large size and the row slides so it is centred. Sizes are rem, so the
    whole thing scales with the page. --i = active index, set by js/main.js. */
-.programs__head { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; text-align: center; }
-.programs__head .h-section { color: var(--charcoal); }
-.programs__intro { max-width: 29.625rem; font-size: 1.125rem; line-height: 1.22; color: var(--text-body); }
-.pcar__controls { display: flex; align-items: center; justify-content: space-between; margin-top: 2.5rem; }
-.pcar__pager { display: flex; align-items: center; gap: 0.25rem; padding: 0.5rem; border-radius: 6rem; background: var(--control-grey); }
-.pcar__dot {
-  position: relative; width: 0.5rem; height: 0.5rem; padding: 0; border-radius: 1rem; overflow: hidden;
-  background: rgba(23,23,23,.2); transition: width .5s var(--pcar-ease), background-color .2s ease;
-}
-.pcar__dot:hover { background: rgba(23,23,23,.35); }
-.pcar__dot.is-active { width: 3rem; }
-.pcar__fill { position: absolute; inset: 0; border-radius: inherit; background: var(--charcoal); transform: scaleX(0); transform-origin: left center; }
-/* The fill doubles as the autoplay timer: when its animation ends, the carousel advances */
-.pcar__dot.is-active .pcar__fill { animation: pcar-progress var(--pcar-ms, 5s) linear forwards; }
-.programs.is-paused .pcar__fill { animation-play-state: paused; }
-.programs.is-static .pcar__dot.is-active .pcar__fill { animation: none; transform: scaleX(1); }
-@keyframes pcar-progress { to { transform: scaleX(1); } }
+.programs__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.programs__head { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+.programs__head .h-section { color: var(--night-violet); }
+.programs__intro { max-width: 28.5625rem; font-size: 1rem; line-height: 1.4; color: var(--text-body); }
+.pcar__controls { display: flex; align-items: center; gap: 2rem; flex: none; }
 
 .pcar {
   --w: 20rem; --W: 31.25rem; --gap: 2rem;
@@ -363,15 +351,13 @@ body.menu-open .menu__label {
 .pcar__item:not(.is-active) .pcar__card { cursor: pointer; }
 .pcar__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #3a2a1d; }
 .pcar__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.pcar__media::after { content: ""; position: absolute; inset: 0 0 auto; height: 35%; background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,0)); pointer-events: none; }
+.pcar__media::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.2); pointer-events: none; }
 .pcar__item.is-active .pcar__card:hover .pcar__media img { transform: scale(1.03); }
-.pcar__title {
-  position: absolute; z-index: 1; inset: 1.25rem 1rem auto; text-align: center;
-  font-size: 1.5rem; font-weight: 500; line-height: 1.2; letter-spacing: .03em; color: var(--white);
-}
+.pcar__title { font-size: 1.5rem; font-weight: 500; line-height: 1.2; letter-spacing: .02em; color: #121212; }
+.pcar__desc { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
 /* Description fades up under the active card once it has grown */
 .pcar__body {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding-top: 1.5rem;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; padding-top: 1.5rem;
   opacity: 0; translate: 0 0.75rem; visibility: hidden;
   transition: opacity .25s ease, translate .25s ease, visibility 0s linear .25s;
 }
@@ -620,7 +606,8 @@ html.lenis, html.lenis body { height: auto; }
 
 @media (max-width: 560px) {
   .pcar { --w: 9rem; --W: 17.5rem; --gap: 0.75rem; }
-  .pcar__title { font-size: 1.125rem; inset: 1rem 0.75rem auto; }
+  .pcar__title { font-size: 1.125rem; }
+  .programs__top { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
   .programs__intro { font-size: 1rem; }
   html { font-size: clamp(14px, 100vw / 24.375, 16px); }
   .site-header__bar { padding: 0.75rem 1rem; gap: 0.5rem; }
