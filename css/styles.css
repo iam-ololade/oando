@@ -336,7 +336,7 @@ body.menu-open .menu__label {
 .programs__head { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
 .programs__head .h-section { color: var(--night-violet); }
 .programs__intro { max-width: 28.5625rem; font-size: 1rem; line-height: 1.4; color: var(--text-body); }
-.pcar__controls { display: flex; align-items: center; gap: 2rem; flex: none; }
+.pcar__controls { display: flex; align-items: center; gap: 1.25rem; flex: none; }
 
 .pcar {
   --w: 20rem; --W: 31.25rem; --gap: 1.5rem;
