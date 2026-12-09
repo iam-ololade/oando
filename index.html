@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/photos/hero-1-poster.avif" type="image/avif" fetchpriority="high">
-  <link rel="stylesheet" href="css/styles.css?v=12091300">
+  <link rel="stylesheet" href="css/styles.css?v=12091600">
 </head>
 <body>
   <a class="sr-only" href="#main">Skip to content</a>
@@ -417,14 +417,15 @@
             <h2 class="h-section" id="newsTitle">Latest news from the foundation</h2>
             <a class="btn btn--outline" href="/blog">View all <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></a>
           </div>
-          <div class="news__arrows" data-carousel="newsTrack">
-            <button class="square-btn" data-dir="-1" aria-label="Previous stories"><img src="assets/arrow-left-dark.svg" alt="" width="20" height="20"></button>
-            <button class="square-btn" data-dir="1" aria-label="Next stories"><img src="assets/arrow-right-white.svg" alt="" width="20" height="20"></button>
+          <div class="news__arrows">
+            <button class="square-btn" type="button" data-news="prev" aria-label="Previous story"><img src="assets/arrow-left-dark.svg" alt="" width="20" height="20"></button>
+            <button class="square-btn" type="button" data-news="next" aria-label="Next story"><img src="assets/arrow-right-white.svg" alt="" width="20" height="20"></button>
           </div>
         </div>
-        <div class="track" data-lag id="newsTrack" tabindex="0" aria-label="Latest news">
-          <a class="news-card" href="/blog/learnovate-evidence-based-education">
-            <picture><source type="image/avif" srcset="assets/photos/news/learnovate.avif"><img class="news-card__img" src="assets/photos/news/learnovate.jpg" alt="" loading="lazy"></picture>
+        <div class="ncar" id="newsCarousel" style="--i:0" aria-roledescription="carousel" aria-label="Latest news">
+          <div class="ncar__track" data-lag>
+          <a class="news-card is-active" href="/blog/learnovate-evidence-based-education">
+            <span class="news-card__media"><picture><source type="image/avif" srcset="assets/photos/news/learnovate.avif"><img class="news-card__img" src="assets/photos/news/learnovate.jpg" alt="" loading="lazy"></picture></span>
             <div class="news-card__body">
               <p class="news-card__date">18 November, 2026</p>
               <h3 class="news-card__title">LEARNOVATE: The Urgent Case for Evidence-Based Education in Nigeria</h3>
@@ -432,7 +433,7 @@
             </div>
           </a>
           <a class="news-card" href="/insights/press/industry-leaders-education-financing">
-            <picture><source type="image/avif" srcset="assets/photos/news/education-financing.avif"><img class="news-card__img" src="assets/photos/news/education-financing.jpg" alt="" loading="lazy"></picture>
+            <span class="news-card__media"><picture><source type="image/avif" srcset="assets/photos/news/education-financing.avif"><img class="news-card__img" src="assets/photos/news/education-financing.jpg" alt="" loading="lazy"></picture></span>
             <div class="news-card__body">
               <p class="news-card__date">21 April, 2026</p>
               <h3 class="news-card__title">Oando Foundation Joins Industry Leaders on Education Financing</h3>
@@ -440,7 +441,7 @@
             </div>
           </a>
           <a class="news-card" href="/insights/press/green-youth-upskilling-grants">
-            <picture><source type="image/avif" srcset="assets/photos/news/young-innovators.avif"><img class="news-card__img" src="assets/photos/news/young-innovators.jpg" alt="" loading="lazy"></picture>
+            <span class="news-card__media"><picture><source type="image/avif" srcset="assets/photos/news/young-innovators.avif"><img class="news-card__img" src="assets/photos/news/young-innovators.jpg" alt="" loading="lazy"></picture></span>
             <div class="news-card__body">
               <p class="news-card__date">17 April, 2026</p>
               <h3 class="news-card__title">₦20 Million Awarded to 10 Young Innovators in Green Youth Upskilling</h3>
@@ -448,13 +449,14 @@
             </div>
           </a>
           <a class="news-card" href="/insights/press/green-youth-upskilling-launch">
-            <picture><source type="image/avif" srcset="assets/photos/news/green-youth-launch.avif"><img class="news-card__img" src="assets/photos/news/green-youth-launch.jpg" alt="" loading="lazy"></picture>
+            <span class="news-card__media"><picture><source type="image/avif" srcset="assets/photos/news/green-youth-launch.avif"><img class="news-card__img" src="assets/photos/news/green-youth-launch.jpg" alt="" loading="lazy"></picture></span>
             <div class="news-card__body">
               <p class="news-card__date">31 August, 2025</p>
               <h3 class="news-card__title">Green Youth Upskilling Programme Launches for Nigerian Youth</h3>
               <span class="read-more">Read more <img src="assets/arrow-right-body.svg" alt="" width="20" height="20"></span>
             </div>
           </a>
+          </div>
         </div>
       </div>
     </section>
@@ -555,7 +557,7 @@
   <script src="js/vendor/ScrollTrigger-3.13.0.min.js" defer></script>
   <script src="js/vendor/SplitText-3.13.0.min.js" defer></script>
   <script src="js/vendor/lenis-1.3.4.min.js" defer></script>
-  <script src="js/main.js?v=12091300" defer></script>
-  <script src="js/motion.js?v=12091300" defer></script>
+  <script src="js/main.js?v=12091600" defer></script>
+  <script src="js/motion.js?v=12091600" defer></script>
 </body>
 </html>

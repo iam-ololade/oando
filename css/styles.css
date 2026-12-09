@@ -67,9 +67,14 @@ ul { list-style: none; margin: 0; padding: 0; }
 .btn--outline {
   height: 3rem; padding: 0.875rem 1.5rem; background: var(--white); color: var(--text-body);
   font-weight: 400; line-height: 1.2; border: 1px solid var(--border-light);
-  transition: border-color .2s ease, color .2s ease, transform .2s ease;
+  transition: border-color .3s ease, color .3s ease, transform .2s ease;
 }
-.btn--outline:hover { filter: none; border-color: var(--night-violet); color: var(--night-violet); }
+.btn--outline { position: relative; isolation: isolate; }
+.btn--outline::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--cta-gradient); opacity: 0; transition: opacity .3s ease; }
+.btn--outline img { transition: transform .2s ease, filter .3s ease; }
+.btn--outline:hover, .btn--outline:focus-visible { filter: none; color: var(--white); border-color: transparent; }
+.btn--outline:hover::before, .btn--outline:focus-visible::before { opacity: 1; }
+.btn--outline:hover img, .btn--outline:focus-visible img { filter: brightness(0) invert(1); }
 
 .eyebrow {
   display: inline-flex; align-items: flex-start; gap: 2px;
@@ -465,18 +470,28 @@ body.menu-open .menu__label {
 .square-btn:not(:disabled):hover { filter: brightness(1.08); }
 .square-btn:disabled { background: var(--surface-muted); cursor: default; }
 .square-btn:disabled img { filter: brightness(0); opacity: .45; }
-.news-card {
-  position: relative; flex: 0 0 22.5rem; height: 28.125rem; scroll-snap-align: start;
-  display: flex; flex-direction: column; justify-content: flex-end; padding-left: 4rem;
-  background: var(--surface-muted); overflow: hidden;
+/* News row (Figma "Latest news" v2): photo on top, text below. The first visible card is the
+   featured one (wider, bigger title); the arrows move --i and the row slides left. */
+.ncar { --w: 20rem; --W: 27.5rem; --gap: 1.5rem; min-width: 0; touch-action: pan-y; clip-path: inset(-10rem -100vw -10rem 0); }
+/* ^ cards that slide out to the left are hidden at the row's left edge; the row still bleeds off the right of the page */
+.ncar__track {
+  display: flex; align-items: flex-start; gap: var(--gap); width: max-content;
+  translate: calc(-1 * var(--i) * (var(--w) + var(--gap))) 0;
+  transition: translate .6s var(--pcar-ease, cubic-bezier(.625,.05,0,1));
 }
-.news-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-
+.news-card {
+  flex: none; width: var(--w); display: flex; flex-direction: column; gap: 1rem; color: inherit;
+  transition: width .6s var(--pcar-ease, cubic-bezier(.625,.05,0,1));
+}
+.news-card.is-active { width: var(--W); }
+.news-card__media { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface-muted); }
+.news-card__img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .news-card:hover .news-card__img { transform: scale(1.04); }
-.news-card__body { position: relative; background: var(--white); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
-.news-card__date { font-size: 1rem; line-height: 1.5; letter-spacing: .64px; color: var(--text-body); }
-.news-card__title { font-size: 1.25rem; font-weight: 500; line-height: 1.2; letter-spacing: .4px; color: var(--deep-violet); }
-.news-card .read-more { gap: 0.75rem; font-size: 1rem; letter-spacing: .64px; color: var(--text-body); }
+.news-card__body { display: flex; flex-direction: column; gap: 0.75rem; }
+.news-card__date { font-size: 1rem; line-height: 1.5; letter-spacing: .04em; color: var(--text-body); }
+.news-card__title { font-size: 1.25rem; font-weight: 500; line-height: 1.2; letter-spacing: .02em; color: var(--deep-violet); transition: font-size .6s var(--pcar-ease, cubic-bezier(.625,.05,0,1)); }
+.news-card.is-active .news-card__title { font-size: 1.75rem; }
+.news-card .read-more { gap: 0.75rem; font-size: 1rem; letter-spacing: .04em; color: var(--text-body); }
 
 /* ---------- CTA ---------- */
 .cta { position: relative; height: 25rem; overflow: hidden; background: #4b4438; color: var(--white); }
@@ -608,7 +623,7 @@ html.lenis, html.lenis body { height: auto; }
   .pillar:nth-child(n) { margin-top: 0; }
   .pillar { gap: 3rem; }
   .programs, .news { padding: 4.5rem 0; }
-  .news-card { flex-basis: 18.75rem; height: 25rem; }
+  .ncar { --w: 16rem; --W: 20rem; --gap: 1rem; }
   .regions { grid-template-columns: minmax(0,1fr); }
   .regions__copy { padding: 4.5rem 0 2rem; }
   .regions__map { margin-top: 2.5rem; padding-inline: var(--gutter); }
@@ -629,6 +644,7 @@ html.lenis, html.lenis body { height: auto; }
   .partners__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; margin-top: 3rem; }
   .partner__name { font-size: 1rem; }
   .partner__logo { height: 4.5rem; }
+  .news-card.is-active .news-card__title { font-size: 1.375rem; }
   .programs__intro { font-size: 1rem; }
   html { font-size: clamp(14px, 100vw / 24.375, 16px); }
   .site-header__bar { padding: 0.75rem 1rem; gap: 0.5rem; }

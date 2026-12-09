@@ -205,6 +205,40 @@
     update();
   });
 
+  /* ---------- Latest news row ---------- */
+  // The card at --i is featured (wider); the arrows move one story at a time and grey out at the ends.
+  const ncar = $('#newsCarousel');
+  if (ncar) {
+    const cards = $$('.news-card', ncar);
+    const prevN = $('[data-news="prev"]'), nextN = $('[data-news="next"]');
+    let ni = 0;
+    const goN = (n) => {
+      ni = Math.max(0, Math.min(cards.length - 1, n));
+      ncar.style.setProperty('--i', ni);
+      cards.forEach((c, k) => c.classList.toggle('is-active', k === ni));
+      prevN.disabled = ni === 0;
+      nextN.disabled = ni === cards.length - 1;
+    };
+    prevN.addEventListener('click', () => goN(ni - 1));
+    nextN.addEventListener('click', () => goN(ni + 1));
+    // Swipe / drag: a horizontal flick of 40px+ moves one story
+    let sx = null, sy = 0, moved = false;
+    ncar.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; moved = false; });
+    ncar.addEventListener('pointermove', (e) => {
+      if (sx === null || moved) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - sy)) { moved = true; goN(ni + (dx < 0 ? 1 : -1)); }
+    });
+    const endN = () => { sx = null; setTimeout(() => { moved = false; }, 0); };
+    ncar.addEventListener('pointerup', endN);
+    ncar.addEventListener('pointercancel', endN);
+    ncar.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
+    ncar.addEventListener('dragstart', (e) => e.preventDefault());
+    // Keyboard: tabbing onto a story brings it to the featured slot
+    cards.forEach((c, k) => c.addEventListener('focus', () => goN(k)));
+    goN(0);
+  }
+
   /* ---------- Featured programmes carousel (Legora-style) ---------- */
   // The active card grows and the row slides to centre it (CSS, driven by --i).
   // Autoplay: every 5s the next programme moves to the centre,
