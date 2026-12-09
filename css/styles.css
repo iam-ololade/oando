@@ -339,7 +339,7 @@ body.menu-open .menu__label {
 .pcar__controls { display: flex; align-items: center; gap: 2rem; flex: none; }
 
 .pcar {
-  --w: 20rem; --W: 31.25rem; --gap: 2rem;
+  --w: 20rem; --W: 31.25rem; --gap: 1.5rem;
   margin-top: 5rem; position: relative;
 }
 .programs { --pcar-ease: cubic-bezier(.625, .05, 0, 1); }
@@ -354,7 +354,7 @@ body.menu-open .menu__label {
 .pcar__item.is-active { width: var(--W); }
 .pcar__card { display: block; color: inherit; }
 .pcar__item:not(.is-active) .pcar__card { cursor: pointer; }
-.pcar__media { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #3a2a1d; }
+.pcar__media { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #3a2a1d; }
 .pcar__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .pcar__media::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.2); pointer-events: none; }
 .pcar__item.is-active .pcar__card:hover .pcar__media img { transform: scale(1.03); }
