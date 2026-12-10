@@ -1,0 +1,10 @@
+// Cloudflare Worker config (static site). Builds run on every push to main.
+// not_found_handling: any address without a page gets 404.html with a real 404 status.
+{
+  "name": "oando",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
